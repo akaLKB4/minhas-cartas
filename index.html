@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minhas cartas</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Minhas cartas"><meta name="theme-color" content="#c8202b">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+  <div class="row"><h1>Minhas cartas</h1><button id="more" class="ghost" aria-label="Backup e ajuda">Backup</button></div>
+  <p id="count"></p>
+  <input id="q" type="search" placeholder="Buscar Pokémon, coleção ou número" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar carta">
+  <div class="seg" role="group" aria-label="Ordenar"><button id="byR" aria-pressed="true">Por raridade</button><button id="byA" aria-pressed="false">De A a Z</button></div>
+</header>
+<main id="list"></main>
+<nav><button id="scan"><i></i><span>Fotografar</span></button><button id="type">Digitar nome</button></nav>
+
+<section id="cam" class="full" hidden aria-label="Câmera">
+  <video id="vid" playsinline muted autoplay></video><img id="still" alt="" hidden draggable="false">
+  <div id="frame"></div><p id="hint" aria-live="polite">Encaixe a carta na moldura, com boa luz</p>
+  <div class="bar"><button id="camX" class="ghost">Fechar</button><button id="shot" aria-label="Fotografar"></button><label class="ghost" for="file">Galeria</label></div>
+  <input id="file" type="file" accept="image/*">
+</section>
+
+<section id="find" class="full" hidden role="dialog" aria-modal="true" aria-label="Adicionar pelo nome">
+  <div class="top"><div class="row"><h2>Adicionar pelo nome</h2><button id="findX" class="ghost">Fechar</button></div>
+  <input id="fq" type="search" placeholder="Nome da carta, ex.: Charizard" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Nome da carta">
+  <div id="sug"></div></div><div id="res"></div>
+</section>
+
+<section id="sheet" class="full" hidden role="dialog" aria-modal="true" aria-label="Carta"></section>
+<div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
+<input id="imp" type="file" accept=".json,application/json" hidden>
+<script src="app.js"></script></body></html>
